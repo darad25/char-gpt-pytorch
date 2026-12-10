@@ -1,19 +1,19 @@
-# Character-Level GPT from Scratch
+# Character Level GPT from Scratch
 
-An annotated PyTorch implementation of a character-level language model built from scratch, progressing from a bigram baseline with single-head self-attention (`bigram.py`) to a full multi-head Transformer (`gpt.py`).
+An annotated PyTorch implementation of a character level language model built from scratch, progressing from a bigram baseline with single head self attention (`bigram.py`) to a full multi-head Transformer (`gpt.py`).
 
 ## Project Structure
 
-- `bigram.py` — Annotated character-level tokenizer, data loader, single-head causal self-attention (`Head`), `BigramLanguageModel`, training loop, and text generation.
+- `bigram.py` — Annotated character level tokenizer, data loader, single head causal self attention (`Head`), `BigramLanguageModel`, training loop, and text generation.
 - `gpt.py` — Full multi-layer, multi-head Transformer (`GPTLanguageModel`) with `MultiHeadAttention`, `FeedFoward`, `Block` residual connections, `LayerNorm`, and dropout.
 - `input.txt` — Tiny Shakespeare dataset (40,000 lines) used for training and validation (90% train / 10% validation split).
 
 ## What's Implemented
 
-- **Character-Level Tokenization**: Builds character-to-integer (`stoi`) and integer-to-character (`itos`) mappings directly from `input.txt`.
+- **Character Level Tokenization**: Builds character-to-integer (`stoi`) and integer to character (`itos`) mappings directly from `input.txt`.
 - **Token & Positional Embeddings**: Embeds token identities (`vocab_size × n_embd`) and sequence positions (`block_size × n_embd`).
-- **Causal Self-Attention (`Head`)**: Computes scaled dot-product attention with `query`, `key`, and `value` linear projections and a lower-triangular mask (`tril`) so tokens only attend to past and current positions.
-- **Training & Evaluation**: Uses `AdamW` with cross-entropy loss and periodic `estimate_loss()` evaluation across both train and validation splits.
+- **Causal Self Attention (`Head`)**: Computes scaled dot-product attention with `query`, `key`, and `value` linear projections and a lower-triangular mask (`tril`) so tokens only attend to past and current positions.
+- **Training and Evaluation**: Uses `AdamW` with cross-entropy loss and periodic `estimate_loss()` evaluation across both train and validation splits.
 - **Autoregressive Generation**: Samples up to `2000` new characters from the trained model via `generate()`.
 
 ## Default Hyperparameters
